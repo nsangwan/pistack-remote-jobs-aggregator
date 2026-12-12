@@ -1,0 +1,40 @@
+{
+  "name": "remote-jobs-aggregator",
+  "version": "0.1.0",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "smoke": "npm run build --silent && node scripts/smoke.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nsangwan/pistack-remote-jobs-aggregator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nsangwan/pistack-remote-jobs-aggregator/issues"
+  },
+  "homepage": "https://github.com/nsangwan/pistack-remote-jobs-aggregator#readme",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "apify": "^4.0.0",
+    "fast-xml-parser": "^5.12.1",
+    "he": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/he": "^1.2.3",
+    "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}

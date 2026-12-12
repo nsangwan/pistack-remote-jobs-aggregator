@@ -1,0 +1,126 @@
+{
+  "title": "Remote job search",
+  "description": "Choose public job feeds and filter the eligible remote listings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Sources",
+      "description": "Select feeds to query. Add Hacker News to include the latest Who is hiring thread.",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "remoteok",
+          "remotive",
+          "arbeitnow",
+          "jobicy",
+          "himalayas",
+          "weworkremotely",
+          "hn_hiring"
+        ],
+        "enumTitles": [
+          "Remote OK",
+          "Remotive",
+          "Arbeitnow",
+          "Jobicy",
+          "Himalayas",
+          "We Work Remotely",
+          "Hacker News Who is hiring"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [
+        "remoteok",
+        "remotive",
+        "arbeitnow",
+        "jobicy",
+        "himalayas",
+        "weworkremotely"
+      ]
+    },
+    "keywords": {
+      "title": "Include keywords",
+      "description": "Keep listings matching any term in the title, tags, company, or description.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "description": "Remove listings matching any term in the title, tags, company, or description.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "locations": {
+      "title": "Candidate locations",
+      "description": "Keep listings whose remote eligibility text contains any term, such as Worldwide, USA, or Europe.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Keep listings matching any category or role term, such as engineering, product, design, or AI.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "minSalaryUsd": {
+      "title": "Minimum salary in USD",
+      "description": "Keep listings with an estimated annual USD maximum at or above this number. Unknown salaries are kept unless Require salary is on.",
+      "type": "integer",
+      "minimum": 0,
+      "editor": "number"
+    },
+    "requireSalary": {
+      "title": "Require salary",
+      "description": "Keep only listings with a salary that can be normalized to USD.",
+      "type": "boolean",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted within days",
+      "description": "Keep listings with a known publication date in the last N days.",
+      "type": "integer",
+      "minimum": 1,
+      "editor": "number",
+      "default": 30
+    },
+    "maxJobs": {
+      "title": "Maximum jobs",
+      "description": "Maximum number of dataset records across all feeds.",
+      "type": "integer",
+      "minimum": 1,
+      "editor": "number",
+      "maximum": 10000,
+      "default": 200
+    },
+    "includeDescriptionText": {
+      "title": "Include description",
+      "description": "Include the listing description as plain text.",
+      "type": "boolean",
+      "default": true
+    },
+    "deduplicate": {
+      "title": "Deduplicate",
+      "description": "Keep the first listing with the same normalized company and title or canonical application URL.",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

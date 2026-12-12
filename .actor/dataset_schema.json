@@ -1,0 +1,201 @@
+{
+  "actorSpecification": 1,
+  "title": "Remote jobs",
+  "fields": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "source",
+      "sourceJobId",
+      "title",
+      "company",
+      "companyLogo",
+      "location",
+      "isRemote",
+      "jobType",
+      "category",
+      "tags",
+      "salaryRaw",
+      "salaryMinUsd",
+      "salaryMaxUsd",
+      "salaryCurrency",
+      "url",
+      "applyUrl",
+      "postedAt",
+      "descriptionText",
+      "scrapedAt"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Stable identifier formed from the source and source job ID."
+      },
+      "source": {
+        "type": "string",
+        "description": "Job board that supplied the record. Credit the board when displaying a listing.",
+        "enum": [
+          "remoteok",
+          "remotive",
+          "arbeitnow",
+          "jobicy",
+          "himalayas",
+          "weworkremotely",
+          "hn_hiring"
+        ]
+      },
+      "sourceJobId": {
+        "type": "string",
+        "description": "Board job identifier, or a stable hash of the listing URL."
+      },
+      "title": {
+        "type": "string",
+        "description": "Job title as published."
+      },
+      "company": {
+        "type": "string",
+        "description": "Name of the hiring company."
+      },
+      "companyLogo": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Company logo URL.",
+        "format": "uri"
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Candidate location or remote eligibility as reported by the source."
+      },
+      "isRemote": {
+        "type": "boolean",
+        "description": "Whether the source indicates remote work.",
+        "const": true
+      },
+      "jobType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Employment type, such as full-time or contract."
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Source job category or categories."
+      },
+      "tags": {
+        "type": "array",
+        "description": "Skills, topics, or categories supplied by the source.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "salaryRaw": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Salary as published or reconstructed from structured source fields."
+      },
+      "salaryMinUsd": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Estimated annual minimum salary in USD.",
+        "minimum": 0
+      },
+      "salaryMaxUsd": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Estimated annual maximum salary in USD.",
+        "minimum": 0
+      },
+      "salaryCurrency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Currency of the original salary."
+      },
+      "url": {
+        "type": "string",
+        "description": "Original listing URL.",
+        "format": "uri"
+      },
+      "applyUrl": {
+        "type": "string",
+        "description": "Application link, falling back to the original listing.",
+        "format": "uri"
+      },
+      "postedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publication timestamp in UTC.",
+        "format": "date-time"
+      },
+      "descriptionText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Plain-text description, when available and requested."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "Actor collection timestamp in UTC.",
+        "format": "date-time"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Remote jobs",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "source",
+          "location",
+          "jobType",
+          "salaryMaxUsd",
+          "postedAt",
+          "url",
+          "applyUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "salaryMaxUsd": {
+            "label": "Annual max (USD)",
+            "format": "number"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "url": {
+            "label": "Listing",
+            "format": "link"
+          },
+          "applyUrl": {
+            "label": "Apply",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

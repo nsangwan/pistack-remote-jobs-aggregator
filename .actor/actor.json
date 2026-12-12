@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "remote-jobs-aggregator",
+  "title": "Remote Tech & Startup Jobs Aggregator API",
+  "description": "Combine public remote job feeds into a deduplicated dataset with annual USD salary estimates.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 256
+}
