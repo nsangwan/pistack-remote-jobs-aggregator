@@ -14,5 +14,5 @@
   },
   "defaultMemoryMbytes": 256,
   "minMemoryMbytes": 256,
-  "maxMemoryMbytes": 256
+  "maxMemoryMbytes": 512
 }

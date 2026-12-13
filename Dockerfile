@@ -1,14 +1,15 @@
-FROM apify/actor-node:22 AS build
-COPY --chown=myuser:myuser package*.json ./
-RUN npm ci --include=dev --no-audit --no-fund
-COPY --chown=myuser:myuser tsconfig.json ./
+FROM apify/actor-node:22 AS builder
+RUN rm -rf ./node_modules ./main.js
+COPY --chown=myuser:myuser package.json package-lock.json ./
+RUN npm ci --include=dev --no-audit
+COPY --chown=myuser:myuser tsconfig*.json ./
 COPY --chown=myuser:myuser src ./src
-RUN npm run build
+RUN npm run build && npm prune --omit=dev --no-audit
 
 FROM apify/actor-node:22
-COPY --chown=myuser:myuser package*.json ./
-RUN npm ci --omit=dev --no-audit --no-fund
-COPY --from=build --chown=myuser:myuser /usr/src/app/dist ./dist
-COPY --chown=myuser:myuser .actor ./.actor
-ENV NODE_OPTIONS=--max-old-space-size=128
-CMD ["node", "dist/main.js"]
+RUN rm -rf ./node_modules ./main.js
+COPY --from=builder --chown=myuser:myuser /usr/src/app/node_modules ./node_modules
+COPY --from=builder --chown=myuser:myuser /usr/src/app/package.json ./package.json
+COPY --from=builder --chown=myuser:myuser /usr/src/app/dist ./dist
+USER myuser
+CMD ["node", "--max-old-space-size=192", "dist/main.js"]
